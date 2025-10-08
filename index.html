@@ -1,0 +1,412 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>SSC CGL Typing Test for Sumit</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon"> 
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Nunito:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <!-- =======================================================
+  * Template Name: Softwares Infotech
+  * Template URL: https://bootstrapmade.com/Softwares Infotech-bootstrap-startup-website-template/
+  * Updated: Aug 07 2024 with Bootstrap v5.3.3
+  * Author: BootstrapMade.com
+  * License: https://bootstrapmade.com/license/
+  ======================================================== -->
+
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background-color: #f9fafc;
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 850px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #0077b6;
+      margin-bottom: 10px;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    select {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+      background: #fff;
+    }
+
+    .text-display {
+      background: #f1f3f6;
+      padding: 20px;
+      border-radius: 8px;
+      font-size: 18px;
+      line-height: 1.6;
+      color: #333;
+      min-height: 150px;
+      max-height: 250px; /* limit visible area */
+      overflow-y: auto;  /* scrollable content */
+      user-select: none;
+      margin-bottom: 20px;
+      word-wrap: break-word;
+      scrollbar-width: thin;
+      scrollbar-color: #0077b6 #e0e0e0;
+    }
+
+    .text-display::-webkit-scrollbar {
+      width: 8px;
+    }
+    .text-display::-webkit-scrollbar-track {
+      background: #e0e0e0;
+      border-radius: 10px;
+    }
+    .text-display::-webkit-scrollbar-thumb {
+      background-color: #0077b6;
+      border-radius: 10px;
+    }
+
+    .text-display span.correct {
+      color: #28a745;
+    }
+
+    .text-display span.incorrect {
+      color: #dc3545;
+      text-decoration: underline;
+    }
+
+    .text-display span.current {
+      border-left: 2px solid #0077b6;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+
+    .input-area {
+      width: 100%;
+      padding: 12px;
+      font-size: 18px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      outline: none;
+      background: #fff;
+      color: #333;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+      font-size: 16px;
+    }
+
+    .progress-bar {
+      background: #ddd;
+      border-radius: 6px;
+      height: 8px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress-bar-inner {
+      background: #0077b6;
+      width: 0%;
+      height: 100%;
+      transition: width 1s linear;
+    }
+
+    .btn {
+      background: #0077b6;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+      display: inline-block;
+      margin-top: 20px;
+    }
+
+    .btn:hover {
+      background: #005b87;
+    }
+
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>SSC CGL Typing Test for Sumit</h1>
+
+    <div class="controls">
+      <label>
+        ⏱ Select Time:
+        <select id="timeSelect">
+			<option value="900">15 Minutes</option>
+          <option value="60">1 Minute</option>
+        </select>
+      </label>
+
+      <label>
+        📚 Select Paragraph:
+        <select id="paraSelect">
+          <option value="0">1 - CGL Re-Exam (31 Jan 25)</option>
+          <option value="1">Paragraph</option>
+          <option value="2">Paragraph</option>
+          <option value="custom">Custom Paragraph</option>
+        </select>
+      </label>
+    </div>
+<div class="progress-bar"><div id="progressInner" class="progress-bar-inner"></div></div>
+
+    <div class="stats">
+      <span id="timer">00:00</span>
+      <span id="wpm">WPM: 0</span>
+      <span id="accuracy">Accuracy: 100%</span>
+    </div>
+
+    <button class="btn" id="startBtn">Start Test</button>
+    <textarea id="customText" class="input-area" placeholder="Enter your custom paragraph here..." style="display:none; height:100px;"></textarea>
+    <div class="text-display" id="textDisplay"></div>
+
+    <textarea id="inputArea" class="input-area" placeholder="Start typing here..." disabled></textarea>
+    
+  </div>
+
+  <div class="modal" id="resultModal">
+    <div class="modal-content">
+      <h2>Test Completed!</h2>
+      <p id="resultText"></p>
+      <button class="btn" id="downloadBtn">Download Results</button>
+      <button class="btn" id="closeBtn">Close</button>
+    </div>
+  </div>
+
+  <script>
+    const paragraphs = [
+      `After buying Twitter, billionaire entrepreneur Elon Musk made a pitch for free speech. "I hope that even my worst critics remain on Twitter," he tweeted, "because that is what free speech means". He also likened Twitter to "a digital town square where matters vital to the future of humanity are debated". The world's richest man talking about free speech and humanity's future after buying one of the most influential social media platforms seems to be the most politically correct thing to do. But it is certainly ironic considering that the billionaire buyer had no qualms over the years about using the social media platform to aggressively promote his business interests as well as block and, some may say even bully, critics. But in saying what he has said, Mr. Musk has put the spotlight on what has been a sensitive issue for Twitter in recent years, its inability to convincingly come across as a platform where healthy conversations can take place. Often, those indulging in hate speech and threatening violence have found full play on the platform until authorities put in a request for withholding of the offensive tweets. Whatever it did toward that goal, from creating policies around abuse and disinformation to unleashing technology for spotting problematic content early, did little to change the perception. One need not even consider its move to permanently ban the then U.S. President Donald Trump to make the point that it, at times, has come across as an interested player rather than a disinterested platform its inconsistencies in labelling content as problematic would alone suffice.`,
+      `The world's richest man talking about free speech and humanity's future after buying one of the most influential social media platforms seems to be the most politically correct thing to do.`,
+      `But it is certainly ironic considering that the billionaire buyer had no qualms over the years about using the social media platform to promote his business interests as well as block and, some may say, even bully, critics.`
+    ];
+
+    const textDisplay = document.getElementById('textDisplay');
+    const inputArea = document.getElementById('inputArea');
+    const startBtn = document.getElementById('startBtn');
+    const timerEl = document.getElementById('timer');
+    const wpmEl = document.getElementById('wpm');
+    const accuracyEl = document.getElementById('accuracy');
+    const progressInner = document.getElementById('progressInner');
+    const modal = document.getElementById('resultModal');
+    const resultText = document.getElementById('resultText');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const closeBtn = document.getElementById('closeBtn');
+    const timeSelect = document.getElementById('timeSelect');
+    const paraSelect = document.getElementById('paraSelect');
+    const customText = document.getElementById('customText');
+
+    let timeLeft;
+    let timerInterval;
+    let started = false;
+    let currentText = '';
+    let typedChars = 0;
+    let mistakes = 0;
+    let totalTime;
+
+    paraSelect.addEventListener('change', () => {
+      if (paraSelect.value === 'custom') {
+        customText.style.display = 'block';
+      } else {
+        customText.style.display = 'none';
+      }
+    });
+
+    startBtn.addEventListener('click', startTest);
+
+    function startTest() {
+      if (paraSelect.value === 'custom') {
+        if (!customText.value.trim()) {
+          alert("Please enter your custom paragraph first!");
+          return;
+        }
+        currentText = customText.value.trim();
+      } else {
+        currentText = paragraphs[paraSelect.value];
+      }
+
+      totalTime = parseInt(timeSelect.value);
+      timeLeft = totalTime;
+
+      textDisplay.innerHTML = '';
+      currentText.split('').forEach(ch => {
+        const span = document.createElement('span');
+        span.textContent = ch;
+        textDisplay.appendChild(span);
+      });
+
+      inputArea.value = '';
+      inputArea.disabled = false;
+      inputArea.focus();
+      started = true;
+      typedChars = 0;
+      mistakes = 0;
+      progressInner.style.width = '0%';
+      updateTimerDisplay();
+
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(updateTimer, 1000);
+    }
+
+    inputArea.addEventListener('input', handleTyping);
+
+    function handleTyping() {
+      if (!started) return;
+      const spans = textDisplay.querySelectorAll('span');
+      const inputValue = inputArea.value;
+      const inputLength = inputValue.length;
+
+      typedChars = inputLength;
+      spans.forEach(span => span.classList.remove('correct', 'incorrect', 'current'));
+      mistakes = 0;
+
+      for (let i = 0; i < spans.length; i++) {
+        const char = inputValue[i];
+        if (char == null) break;
+        else if (char === currentText[i]) spans[i].classList.add('correct');
+        else {
+          spans[i].classList.add('incorrect');
+          mistakes++;
+        }
+      }
+
+      if (inputLength < spans.length) spans[inputLength].classList.add('current');
+      const elapsed = totalTime - timeLeft;
+      const minutes = elapsed / 60;
+      const wpm = minutes > 0 ? Math.round((typedChars / 5) / minutes) : 0;
+      const accuracy = typedChars > 0 ? Math.round(((typedChars - mistakes) / typedChars) * 100) : 100;
+
+      wpmEl.textContent = `WPM: ${wpm}`;
+      accuracyEl.textContent = `Accuracy: ${accuracy}%`;
+
+      if (inputLength >= currentText.length) showResults();
+    }
+
+    function updateTimer() {
+      timeLeft--;
+      updateTimerDisplay();
+      const progress = ((totalTime - timeLeft) / totalTime) * 100;
+      progressInner.style.width = `${progress}%`;
+
+      if (timeLeft <= 0) {
+        clearInterval(timerInterval);
+        showResults();
+      }
+    }
+
+    function updateTimerDisplay() {
+      const minutes = Math.floor(timeLeft / 60);
+      const seconds = timeLeft % 60;
+      timerEl.textContent = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+    }
+
+    function showResults() {
+      inputArea.disabled = true;
+      clearInterval(timerInterval);
+      const elapsed = totalTime - timeLeft;
+      const minutes = elapsed / 60;
+      const wpm = minutes > 0 ? Math.round((typedChars / 5) / minutes) : 0;
+      const accuracy = typedChars > 0 ? Math.round(((typedChars - mistakes) / typedChars) * 100) : 100;
+      resultText.innerHTML = `
+        <strong>WPM:</strong> ${wpm}<br>
+        <strong>Accuracy:</strong> ${accuracy}%<br>
+        <strong>Characters Typed:</strong> ${typedChars}<br>
+        <strong>Mistakes:</strong> ${mistakes}
+      `;
+      modal.style.display = 'flex';
+
+      downloadBtn.onclick = () => {
+        const data = { wpm, accuracy, typedChars, mistakes, time: totalTime / 60 + " min" };
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'typing_result.json';
+        a.click();
+        URL.revokeObjectURL(url);
+      };
+
+      closeBtn.onclick = () => {
+        modal.style.display = 'none';
+      };
+    }
+  </script>
+</body>
+
+</html>
